@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GEXO v1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            page: 'var(--bg-page)',
+            surface: 'var(--bg-surface)',
+            surfaceAlt: 'var(--bg-surface-alt)',
+            borderCol: 'var(--border-color)',
+            textPrimary: 'var(--text-primary)',
+            textSecondary: 'var(--text-secondary)',
+            textMuted: 'var(--text-muted)',
+            accent: 'var(--accent)',
+            accentSoft: 'var(--accent-soft)',
+            accentText: 'var(--accent-text)',
+            success: 'var(--success)',
+            danger: 'var(--danger)',
+            amberCol: 'var(--amber)',
+          },
+          fontFamily: {
+            sans: ['var(--font-main)', 'Inter', 'sans-serif'],
+            mono: ['var(--font-mono)', 'JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* =========================================================================
+       SEMANTIC THEME SYSTEM (5 Comfort Themes)
+       ========================================================================= */
+    :root,
+    [data-theme="off-white"] {
+      --bg-outer: #ECEAE3;
+      --bg-page: #F6F5F0;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #F1EFE9;
+      --border-color: #E7E5DE;
+      --text-primary: #1E1F22;
+      --text-secondary: #646870;
+      --text-muted: #8C9099;
+      --accent: #2D5BFF;
+      --accent-soft: rgba(45, 91, 255, 0.10);
+      --accent-text: #FFFFFF;
+      --success: #15803D;
+      --danger: #DC2626;
+      --amber: #D97706;
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-heading: 'Inter', sans-serif;
+      --shadow-card: 0 2px 10px rgba(30, 31, 34, 0.04);
+      --shadow-fab: 0 8px 20px rgba(45, 91, 255, 0.28);
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --header-bg: rgba(246, 245, 240, 0.90);
+      --grid-line: rgba(45, 91, 255, 0.05);
+    }
+
+    [data-theme="paper"] {
+      --bg-outer: #EAE2D3;
+      --bg-page: #FAF6EE;
+      --bg-surface: #FFFDF8;
+      --bg-surface-alt: #F3ECE0;
+      --border-color: #DDD3C2;
+      --text-primary: #2B2620;
+      --text-secondary: #6C6155;
+      --text-muted: #938677;
+      --accent: #B45309;
+      --accent-soft: rgba(180, 83, 9, 0.11);
+      --accent-text: #FFFDF8;
+      --success: #2F6F4E;
+      --danger: #B91C1C;
+      --amber: #A16207;
+      --font-main: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-heading: 'Newsreader', Georgia, serif;
+      --shadow-card: 0 2px 8px rgba(43, 38, 32, 0.05);
+      --shadow-fab: 0 8px 18px rgba(180, 83, 9, 0.26);
+      --nav-bg: rgba(255, 253, 248, 0.94);
+      --header-bg: rgba(250, 246, 238, 0.92);
+      --grid-line: rgba(180, 83, 9, 0.06);
+    }
+
+    [data-theme="minimal"] {
+      --bg-outer: #E8E8ED;
+      --bg-page: #FFFFFF;
+      --bg-surface: #F5F5F7;
+      --bg-surface-alt: #EBEBF0;
+      --border-color: #E5E5EA;
+      --text-primary: #111111;
+      --text-secondary: #55555A;
+      --text-muted: #86868B;
+      --accent: #111111;
+      --accent-soft: rgba(17, 17, 17, 0.08);
+      --accent-text: #FFFFFF;
+      --success: #16A34A;
+      --danger: #DC2626;
+      --amber: #CA8A04;
+      --font-main: 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-heading: 'Inter', sans-serif;
+      --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.04);
+      --shadow-fab: 0 8px 20px rgba(0, 0, 0, 0.22);
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --grid-line: rgba(17, 17, 17, 0.04);
+    }
+
+    [data-theme="tech"] {
+      --bg-outer: #050507;
+      --bg-page: #0A0A0C;
+      --bg-surface: #141418;
+      --bg-surface-alt: #0E0E12;
+      --border-color: #23232A;
+      --text-primary: #F5F7FA;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent: #00E5FF;
+      --accent-soft: rgba(0, 229, 255, 0.12);
+      --accent-text: #0A0A0C;
+      --success: #10B981;
+      --danger: #EF4444;
+      --amber: #F59E0B;
+      --font-main: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-heading: 'Inter', sans-serif;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-fab: 0 0 18px rgba(0, 229, 255, 0.35);
+      --nav-bg: rgba(10, 10, 12, 0.94);
+      --header-bg: rgba(10, 10, 12, 0.90);
+      --grid-line: rgba(0, 229, 255, 0.06);
+    }
+
+    [data-theme="matrix"] {
+      --bg-outer: #020402;
+      --bg-page: #050805;
+      --bg-surface: #0B120B;
+      --bg-surface-alt: #070D07;
+      --border-color: #1A3A1E;
+      --text-primary: #D9FFE0;
+      --text-secondary: #7ED48C;
+      --text-muted: #4A8C55;
+      --accent: #00FF66;
+      --accent-soft: rgba(0, 255, 102, 0.12);
+      --accent-text: #050805;
+      --success: #00FF66;
+      --danger: #FF5555;
+      --amber: #EAB308;
+      --font-main: 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', monospace;
+      --font-heading: 'JetBrains Mono', monospace;
+      --shadow-card: 0 0 18px rgba(0, 255, 102, 0.06);
+      --shadow-fab: 0 0 20px rgba(0, 255, 102, 0.35);
+      --nav-bg: rgba(5, 8, 5, 0.95);
+      --header-bg: rgba(5, 8, 5, 0.92);
+      --grid-line: rgba(0, 255, 102, 0.08);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: var(--font-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .theme-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+    }
+
+    .theme-heading {
+      font-family: var(--font-heading);
+    }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg-page); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 99px; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .accent-glow { box-shadow: var(--shadow-fab); }
+
+    .tab-view { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-animate { animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    @keyframes xpPulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+    .xp-pulse { animation: xpPulse 0.45s ease-out; }
+
+    .dna-grid-bg {
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .app-shell {
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+    @media (min-width: 500px) {
+      .app-shell {
+        min-height: 92vh;
+        margin-top: 2.5vh;
+        margin-bottom: 2.5vh;
+        border-radius: 32px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
+        overflow: hidden;
+      }
+    }
+
+    .app-header {
+      background-color: var(--header-bg);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+
+    .app-nav {
+      background-color: var(--nav-bg);
+      border-top: 1px solid var(--border-color);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
+      transition: background-color 200ms ease, border-color 200ms ease;
+    }
+  
+    .app-shell { width: 100% !important; max-width: 1040px !important; margin: 0 auto !important; }
+    .app-header { padding-top: calc(.75rem + env(safe-area-inset-top)) !important; }
+    .app-nav { padding-bottom: calc(.5rem + env(safe-area-inset-bottom)) !important; }
+    #auth { overflow-y: auto; }
+    @media (min-width: 768px) {
+      #app-content { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-content: start; }
+      #app-content > * { margin: 0 !important; min-width: 0; }
+      #app-content > :first-child:not(section), #app-content > :only-child { grid-column: 1 / -1; }
+    }
+  
+  html, body { height: auto; overflow-y: auto; }
+    .app-shell { max-width: none !important; margin: 0 !important; min-height: 100vh !important; height: auto !important; overflow: visible !important; border: 0 !important; border-radius: 0 !important; }
+    #app-content { flex: 1 0 auto !important; overflow: visible !important; padding-left: max(1rem, calc((100% - 1000px) / 2)) !important; padding-right: max(1rem, calc((100% - 1000px) / 2)) !important; }
+    .app-nav { position: sticky !important; bottom: 0 !important; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 99px; }
+    @supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; } }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Main Mobile-First App Shell -->
+  <div class="app-shell">
+
+    <!-- Top Header -->
+    <header class="app-header sticky top-0 z-30 backdrop-blur-md px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-accentSoft border border-accent/25 flex items-center justify-center text-accent">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+            <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="theme-heading text-xs font-extrabold tracking-[0.16em] text-textPrimary leading-none">GEXO</span>
+            <span id="online-dot" class="w-1.5 h-1.5 rounded-full bg-success" title="Online Sync"></span>
+          </div>
+          <div id="header-user-badge" class="text-[10px] font-mono text-textSecondary mt-1">LVL 14 • TACTICAL SWEATY</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Theme Switcher Button -->
+        <button id="open-theme-btn" aria-label="Change Theme" title="Change Theme" class="h-8 px-2.5 rounded-full bg-surface border border-borderCol text-textPrimary hover:text-accent hover:border-accent/50 flex items-center gap-1.5 transition-colors">
+          <svg class="w-3.5 h-3.5 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+          </svg>
+          <span class="font-mono text-[10px] font-bold tracking-wide uppercase">Theme</span>
+        </button>
+
+        <!-- Streak Pill -->
+        <div class="flex items-center gap-1.5 bg-surface border border-borderCol px-2.5 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+          <span id="streak-text" class="font-mono text-[11px] font-semibold text-textPrimary">6d</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Content Area -->
+    <main id="app-content" class="flex-1 overflow-y-auto px-4 pt-4 pb-28 space-y-4">
+      <!-- Views rendered dynamically -->
+    </main>
+
+    <!-- Bottom Navigation Bar (5 Tabs + Centered FAB) -->
+    <nav class="app-nav sticky bottom-0 z-30 backdrop-blur-lg px-2 py-2">
+      <div class="flex items-center justify-between relative">
+        <button data-tab="command" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-accent transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span class="text-[9px] font-medium tracking-wide">Command</span>
+        </button>
+
+        <button data-tab="analytics" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-textMuted hover:text-textPrimary transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 20V10M12 20V4M6 20v-6" stroke-linecap="round"></path>
+          </svg>
+          <span class="text-[9px] font-medium tracking-wide">Analytics</span>
+        </button>
+
+        <button data-tab="squads" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-textMuted hover:text-textPrimary transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+          <span class="text-[9px] font-medium tracking-wide">Squads</span>
+        </button>
+
+        <!-- Center FAB Slot -->
+        <div class="px-1.5 flex justify-center">
+          <button id="open-log-btn" aria-label="Quick Log Match" class="w-11 h-11 -mt-5 rounded-2xl bg-accent text-accentText flex items-center justify-center accent-glow active:scale-95 transition-transform border-2 border-page">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button data-tab="quests" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-textMuted hover:text-textPrimary transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-linecap="round"></path>
+          </svg>
+          <span class="text-[9px] font-medium tracking-wide">Quests</span>
+        </button>
+
+        <button data-tab="dna" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-textMuted hover:text-textPrimary transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round"></path>
+          </svg>
+          <span class="text-[9px] font-medium tracking-wide">DNA</span>
+        </button>
+
+        <button data-tab="account" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-textMuted transition-colors">
+          <span class="text-base leading-4">👤</span>
+          <span class="text-[9px] font-medium tracking-wide">My ID</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Theme Picker Bottom Sheet -->
+    <div id="theme-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm">
+      <div class="w-full max-w-[430px] bg-surface border border-borderCol rounded-t-3xl sm:rounded-3xl p-5 sheet-animate shadow-2xl">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="theme-heading text-base font-bold text-textPrimary">Choose Your Theme</h2>
+            <p class="text-[11px] font-mono text-textSecondary">SAVED AUTOMATICALLY FOR COMFORT</p>
+          </div>
+          <button id="close-theme-btn" class="w-8 h-8 rounded-full bg-surfaceAlt border border-borderCol text-textSecondary hover:text-textPrimary flex items-center justify-center">✕</button>
+        </div>
+
+        <div id="theme-options-grid" class="grid grid-cols-1 gap-2.5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Log Match Modal / Bottom Sheet -->
+    <div id="log-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-sm">
+      <div class="w-full max-w-[430px] bg-surface border border-borderCol rounded-t-3xl sm:rounded-3xl p-5 sheet-animate shadow-2xl">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="theme-heading text-base font-bold text-textPrimary flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-accent"></span>
+              10-Sec Quick Log
+            </h2>
+            <p class="text-[11px] font-mono text-textSecondary">LOG MATCH TO EARN +25 XP & SYNC LEADERBOARD</p>
+          </div>
+          <button id="close-log-btn" class="w-8 h-8 rounded-full bg-surfaceAlt border border-borderCol text-textSecondary hover:text-textPrimary flex items-center justify-center">
+            ✕
+          </button>
+        </div>
+
+        <form id="quick-log-form" class="space-y-4">
+          <div>
+            <label class="block text-[11px] font-mono uppercase tracking-wider text-textSecondary mb-1.5">Game</label>
+            <input id="log-game-input" type="text" required placeholder="e.g., Valorant, BGMI, Roblox..." class="w-full bg-surfaceAlt border border-borderCol focus:border-accent rounded-xl px-3.5 py-2.5 text-sm text-textPrimary placeholder:text-textMuted outline-none transition-colors" />
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <button type="button" class="game-pill px-2.5 py-1 rounded-lg bg-surfaceAlt border border-borderCol hover:border-accent text-[11px] font-medium text-textPrimary" data-game="Valorant" data-genre="Shooter">Valorant</button>
+              <button type="button" class="game-pill px-2.5 py-1 rounded-lg bg-surfaceAlt border border-borderCol hover:border-accent text-[11px] font-medium text-textPrimary" data-game="BGMI" data-genre="Shooter">BGMI</button>
+              <button type="button" class="game-pill px-2.5 py-1 rounded-lg bg-surfaceAlt border border-borderCol hover:border-accent text-[11px] font-medium text-textPrimary" data-game="Roblox" data-genre="Sandbox">Roblox</button>
+              <button type="button" class="game-pill px-2.5 py-1 rounded-lg bg-surfaceAlt border border-borderCol hover:border-accent text-[11px] font-medium text-textPrimary" data-game="Minecraft" data-genre="Sandbox">Minecraft</button>
+              <button type="button" class="game-pill px-2.5 py-1 rounded-lg bg-surfaceAlt border border-borderCol hover:border-accent text-[11px] font-medium text-textPrimary" data-game="FC Mobile" data-genre="Simulation">FC Mobile</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-mono uppercase tracking-wider text-textSecondary mb-1.5">Genre</label>
+              <select id="log-genre-input" class="w-full bg-surfaceAlt border border-borderCol focus:border-accent rounded-xl px-3 py-2.5 text-sm text-textPrimary outline-none">
+                <option value="Shooter">Shooter</option>
+                <option value="Sandbox">Sandbox</option>
+                <option value="Simulation">Simulation</option>
+                <option value="Racing">Racing</option>
+                <option value="Strategy">Strategy</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono uppercase tracking-wider text-textSecondary mb-1.5">Duration (min)</label>
+              <input id="log-duration-input" type="number" min="5" max="480" value="45" required class="w-full bg-surfaceAlt border border-borderCol focus:border-accent rounded-xl px-3.5 py-2.5 text-sm font-mono text-textPrimary outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-mono uppercase tracking-wider text-textSecondary mb-1.5">Result</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-result="W" class="result-btn py-2 rounded-xl border border-success/50 bg-success/10 text-success font-mono text-xs font-bold">WIN (W)</button>
+              <button type="button" data-result="L" class="result-btn py-2 rounded-xl border border-borderCol bg-surfaceAlt text-textSecondary font-mono text-xs font-bold">LOSS (L)</button>
+              <button type="button" data-result="P" class="result-btn py-2 rounded-xl border border-borderCol bg-surfaceAlt text-textSecondary font-mono text-xs font-bold">PRACTICE</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-mono uppercase tracking-wider text-textSecondary mb-1.5">Vibe / Mood</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-mood="Cracked" class="mood-btn py-2 rounded-xl border border-accent bg-accentSoft text-accent text-xs font-semibold">Cracked</button>
+              <button type="button" data-mood="Chill" class="mood-btn py-2 rounded-xl border border-borderCol bg-surfaceAlt text-textSecondary text-xs font-semibold">Chill</button>
+              <button type="button" data-mood="Tilted" class="mood-btn py-2 rounded-xl border border-borderCol bg-surfaceAlt text-textSecondary text-xs font-semibold">Tilted</button>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-accent text-accentText font-bold text-sm tracking-wide hover:opacity-95 active:scale-[0.98] transition-all accent-glow">
+            LOG MATCH (+25 XP)
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Squad Create / Join Modal -->
+    <div id="squad-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/45 backdrop-blur-sm">
+      <div class="w-full max-w-[430px] bg-surface border border-borderCol rounded-t-3xl sm:rounded-3xl p-5 sheet-animate shadow-2xl">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 id="squad-modal-title" class="theme-heading text-base font-bold text-textPrimary">Create Gaming Squad</h2>
+            <p class="text-[11px] font-mono text-textSecondary">COMPETE WITH FRIENDS ONLINE</p>
+          </div>
+          <button id="close-squad-btn" class="w-8 h-8 rounded-full bg-surfaceAlt border border-borderCol text-textSecondary hover:text-textPrimary flex items-center justify-center">✕</button>
+        </div>
+
+        <form id="create-squad-form" class="space-y-4">
+          <div>
+            <label class="block text-[11px] font-mono uppercase tracking-wider text-textSecondary mb-1.5">Squad Name</label>
+            <input id="squad-name-input" type="text" required placeholder="e.g., Night Owls FPS" class="w-full bg-surfaceAlt border border-borderCol focus:border-accent rounded-xl px-3.5 py-2.5 text-sm text-textPrimary outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono uppercase tracking-wider text-textSecondary mb-1.5">Main Game / Focus</label>
+            <select id="squad-focus-input" class="w-full bg-surfaceAlt border border-borderCol rounded-xl px-3 py-2.5 text-sm text-textPrimary outline-none">
+              <option value="Shooter">Shooter</option>
+              <option value="Sandbox">Sandbox</option>
+              <option value="Simulation">Simulation</option>
+              <option value="Strategy">Strategy</option>
+              <option value="Racing">Racing</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-accent text-accentText font-bold text-sm tracking-wide accent-glow">
+            CREATE SQUAD & GET CODE
+          </button>
+        </form>
+
+        <form id="join-squad-form" class="hidden space-y-4">
+          <div>
+            <label class="block text-[11px] font-mono uppercase tracking-wider text-textSecondary mb-1.5">Invite Code</label>
+            <input id="join-code-input" type="text" required placeholder="e.g., CLUTCH-9" class="w-full bg-surfaceAlt border border-borderCol focus:border-accent rounded-xl px-3.5 py-2.5 text-sm font-mono uppercase text-textPrimary outline-none" />
+            <p class="text-[10px] font-mono text-textMuted mt-2">Try sample codes: <span class="text-accent font-semibold">CLUTCH-9</span>, <span class="text-accent font-semibold">BLOX-42</span>, <span class="text-accent font-semibold">APEX-7</span></p>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-accent text-accentText font-bold text-sm tracking-wide accent-glow">
+            JOIN SQUAD
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="pointer-events-none fixed top-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 transition-all duration-300 -translate-y-2">
+      <div class="bg-surface border border-accent/40 text-textPrimary px-4 py-2 rounded-full shadow-lg flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-accent"></span>
+        <span id="toast-msg" class="font-mono text-xs font-semibold">+25 XP • Match Logged</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module">
+    // =========================================================================
+    // THEME MANAGER (Persisted in localStorage, Defaults to "off-white")
+    // =========================================================================
+    const THEMES = [
+      {
+        id: 'tech',
+        name: 'Tech',
+        desc: 'Obsidian black & electric cyan (Default)',
+        swatches: ['#0A0A0C', '#141418', '#F5F7FA', '#00E5FF']
+      },
+      {
+        id: 'off-white',
+        name: 'Off-White',
+        desc: 'Warm minimal, calm & airy',
+        swatches: ['#F6F5F0', '#FFFFFF', '#1E1F22', '#2D5BFF']
+      },
+      {
+        id: 'paper',
+        name: 'Paper',
+        desc: 'Cozy editorial notebook & warm ink',
+        swatches: ['#FAF6EE', '#FFFDF8', '#2B2620', '#B45309']
+      },
+      {
+        id: 'minimal',
+        name: 'Minimal',
+        desc: 'Ultra-clean pure monochrome light',
+        swatches: ['#FFFFFF', '#F5F5F7', '#111111', '#55555A']
+      },
+      {
+        id: 'matrix',
+        name: 'Matrix',
+        desc: 'Deep terminal green & monospace',
+        swatches: ['#050805', '#0B120B', '#D9FFE0', '#00FF66']
+      }
+    ];
+
+    function getSavedTheme() {
+      try {
+        const saved = localStorage.getItem('gt-theme');
+        if (saved && THEMES.some(t => t.id === saved)) return saved;
+      } catch (e) {}
+      return 'tech';
+    }
+
+    function applyTheme(themeId, notify = false) {
+      const valid = THEMES.some(t => t.id === themeId) ? themeId : 'tech';
+      document.documentElement.setAttribute('data-theme', valid);
+      try { localStorage.setItem('gt-theme', valid); } catch (e) {}
+      renderThemeOptions(valid);
+      if (notify) {
+        const t = THEMES.find(x => x.id === valid);
+        showToast(`Theme: ${t.name}`);
+      }
+    }
+
+    function renderThemeOptions(activeId) {
+      const grid = document.getElementById('theme-options-grid');
+      if (!grid) return;
+      grid.innerHTML = THEMES.map(t => {
+        const active = t.id === activeId;
+        return `
+          <button data-select-theme="${t.id}" class="theme-option-btn w-full flex items-center justify-between gap-3 p-3 rounded-2xl border text-left transition-all ${active ? 'border-accent bg-accentSoft' : 'border-borderCol bg-surfaceAlt hover:border-accent/50'}">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-textPrimary">${t.name}</span>
+                ${active ? `<span class="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-accent text-accentText">ACTIVE</span>` : ''}
+              </div>
+              <div class="text-[11px] text-textSecondary mt-0.5">${t.desc}</div>
+            </div>
+            <div class="flex items-center -space-x-1.5 shrink-0">
+              ${t.swatches.map(hex => `<span class="w-5 h-5 rounded-full border border-black/15 shadow-sm" style="background-color:${hex}"></span>`).join('')}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.theme-option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.dataset.selectTheme, true);
+          document.getElementById('theme-modal').classList.add('hidden');
+        });
+      });
+    }
+
+    // Apply immediately before first paint
+    applyTheme(getSavedTheme(), false);
+
+    // =========================================================================
+    // FIREBASE REAL-TIME ONLINE SYNC (with graceful offline fallback)
+    // =========================================================================
+    const FIREBASE_CONFIG = null; // paste your Firebase web config here to go online
+    let initializeApp, getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, getFirestore, doc, getDoc, setDoc, collection, onSnapshot;
+    const clean = o => JSON.parse(JSON.stringify(o, (k, v) => typeof v === 'string' ? v.replace(/[<>&"'`]/g, '') : v));
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'game-tracker-v2';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let firebaseReady = false;
+
+    const SAMPLE_PLAYERS = [];
+
+    const SAMPLE_SQUADS = [];
+
+    let livePlayers = [];
+    let liveSquads = [];
+
+    async function initFirebase() {
+      const v = 'https://www.gstatic.com/firebasejs/11.6.1/firebase-';
+      ({ initializeApp } = await import(v + 'app.js'));
+      ({ getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } = await import(v + 'auth.js'));
+      ({ getFirestore, doc, getDoc, setDoc, collection, onSnapshot } = await import(v + 'firestore.js'));
+      const app = initializeApp(FIREBASE_CONFIG);
+      db = getFirestore(app);
+      auth = getAuth(app);
+    }
+
+    function listen() {
+      const col = n => collection(db, 'artifacts', appId, 'public', 'data', n);
+      onSnapshot(col('leaderboard_players'), s => { livePlayers = s.docs.map(d => clean(d.data())); if (state.activeTab === 'squads') render(); });
+      onSnapshot(col('squads'), s => { liveSquads = s.docs.map(d => clean(d.data())); if (state.activeTab === 'squads') render(); });
+    }
+
+    // ACCOUNTS: Firebase when configured, otherwise this device only (for testing)
+    let memory = '{}';
+    const readLocal = () => { try { return JSON.parse(localStorage.getItem('gt-accounts') || memory); } catch (e) { return JSON.parse(memory); } };
+    const writeLocal = all => { memory = JSON.stringify(all); try { localStorage.setItem('gt-accounts', memory); } catch (e) {} };
+    const hash = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))), b => b.toString(16).padStart(2, '0')).join('');
+
+    async function enter(mode, id, password) {
+      let data = {};
+      if (FIREBASE_CONFIG) {
+        if (!db) await initFirebase();
+        const signIn = mode === 'create' ? createUserWithEmailAndPassword : signInWithEmailAndPassword;
+        currentUser = mode === 'resume' ? auth.currentUser : (await signIn(auth, `${id}@gametracker.example.com`, password)).user;
+        const snap = await getDoc(doc(db, 'users', currentUser.uid));
+        if (snap.exists()) data = snap.data();
+        firebaseReady = true;
+        listen();
+      } else {
+        const all = readLocal();
+        if (mode === 'resume') {
+          if (!all[id]) throw new Error('Please sign in again.');
+        } else if (mode === 'create') {
+          if (all[id]) throw new Error('That ID is taken. Try another one.');
+          const salt = String(Math.random());
+          all[id] = { salt, hash: await hash(salt + password), data };
+          writeLocal(all);
+        } else if (!all[id] || all[id].hash !== await hash(all[id].salt + password)) {
+          throw new Error('Wrong ID or password.');
+        }
+        data = all[id].data;
+      }
+      account = id;
+      try { localStorage.setItem('gexo-session', id); } catch (e) {}
+      state = { ...emptyState(), ...data, playerName: id, activeTab: 'command' };
+      render();
+      syncMyLeaderboardProfile();
+    }
+
+    function saveAccount() {
+      const json = JSON.stringify(state);
+      if (!account || json === lastSaved) return;
+      lastSaved = json;
+      if (firebaseReady) {
+        setDoc(doc(db, 'users', currentUser.uid), JSON.parse(json)).catch(() => showToast('Not saved. Check your internet.'));
+      } else {
+        const all = readLocal();
+        all[account].data = JSON.parse(json);
+        writeLocal(all);
+      }
+    }
+
+    async function syncMyLeaderboardProfile() {
+      if (!firebaseReady || !currentUser || !db) return;
+      try {
+        const stats = computeStats();
+        const playerDoc = doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard_players', currentUser.uid);
+        await setDoc(playerDoc, {
+          uid: currentUser.uid,
+          name: state.playerName,
+          tag: 'YOU',
+          level: state.level,
+          archetype: state.archetype,
+          weeklyXP: state.xp,
+          totalHours: stats.totalHours,
+          winRate: stats.winRate,
+          skillRating: Math.min(99, Math.round(stats.winRate * 0.75 + state.level * 1.4)),
+          streak: state.streakDays,
+          squads: state.mySquads,
+          genres: {
+            Shooter: getGenreMasteryScore('Shooter', stats),
+            Sandbox: getGenreMasteryScore('Sandbox', stats),
+            Simulation: getGenreMasteryScore('Simulation', stats),
+            Strategy: getGenreMasteryScore('Strategy', stats),
+            Racing: getGenreMasteryScore('Racing', stats),
+          },
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (e) {
+        console.warn('Could not sync profile:', e);
+      }
+    }
+
+    // =========================================================================
+    // STATE & INITIAL DATA
+    // =========================================================================
+    const emptyState = () => ({ playerName: '', level: 1, xp: 0, xpToNext: 100, archetype: 'New player', streakDays: 0, weeklyCapHours: 14, activeTab: 'command', analyticsRange: 'week', dnaRange: 'week', lbScope: 'global', lbMetric: 'skill', lbGenre: 'Shooter', mySquads: [], quests: [], matches: [], weeklyBars: [], customSquads: [] });
+
+    let state = emptyState(), account = null, lastSaved = '';
+    let selectedResult = 'W';
+    let selectedMood = 'Cracked';
+    let heroPulse = false;
+
+    function getGenreIcon(genre, size = 14) {
+      const common = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"`;
+      switch (genre) {
+        case 'Shooter':
+          return `<svg ${common}><circle cx="12" cy="12" r="7"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>`;
+        case 'Sandbox':
+          return `<svg ${common}><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`;
+        case 'Simulation':
+          return `<svg ${common}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
+        case 'Racing':
+          return `<svg ${common}><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>`;
+        case 'Strategy':
+        default:
+          return `<svg ${common}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+      }
+    }
+
+    function getGenreColor(genre) {
+      switch (genre) {
+        case 'Shooter': return { text: 'text-accent', bg: 'bg-accent', badge: 'bg-accentSoft border-accent/30 text-accent' };
+        case 'Sandbox': return { text: 'text-success', bg: 'bg-success', badge: 'bg-success/10 border-success/30 text-success' };
+        case 'Simulation': return { text: 'text-danger', bg: 'bg-danger', badge: 'bg-danger/10 border-danger/30 text-danger' };
+        case 'Racing': return { text: 'text-amberCol', bg: 'bg-amberCol', badge: 'bg-amberCol/10 border-amberCol/30 text-amberCol' };
+        default: return { text: 'text-indigo-500', bg: 'bg-indigo-500', badge: 'bg-indigo-500/10 border-indigo-500/30 text-indigo-500' };
+      }
+    }
+
+    function computeStats() {
+      const totalMins = state.matches.reduce((sum, m) => sum + Number(m.duration || 0), 0);
+      const totalHours = +(totalMins / 60).toFixed(1);
+      const scored = state.matches.filter(m => m.result === 'W' || m.result === 'L');
+      const wins = scored.filter(m => m.result === 'W').length;
+      const winRate = scored.length ? Math.round((wins / scored.length) * 100) : 0;
+
+      const genreMap = {};
+      state.matches.forEach(m => {
+        if (!genreMap[m.genre]) {
+          genreMap[m.genre] = { genre: m.genre, mins: 0, wins: 0, losses: 0, tilted: 0 };
+        }
+        genreMap[m.genre].mins += Number(m.duration || 0);
+        if (m.result === 'W') genreMap[m.genre].wins++;
+        if (m.result === 'L') genreMap[m.genre].losses++;
+        if (m.mood === 'Tilted') genreMap[m.genre].tilted++;
+      });
+
+      const genres = Object.values(genreMap)
+        .map(g => {
+          const games = g.wins + g.losses;
+          return {
+            ...g,
+            pct: totalMins ? Math.round((g.mins / totalMins) * 100) : 0,
+            winRate: games ? Math.round((g.wins / games) * 100) : null,
+            hrs: +(g.mins / 60).toFixed(1)
+          };
+        })
+        .sort((a, b) => b.mins - a.mins);
+
+      const topGenre = genres[0]?.genre || 'Shooter';
+      const xpPct = Math.min(100, Math.round((state.xp / state.xpToNext) * 100));
+      const longestSession = Math.max(0, ...state.matches.map(m => Number(m.duration || 0)));
+
+      return { totalMins, totalHours, winRate, wins, scoredCount: scored.length, genres, topGenre, xpPct, longestSession };
+    }
+
+    function getGenreMasteryScore(genreName, stats) {
+      const g = stats.genres.find(x => x.genre === genreName);
+      if (!g) return 0;
+      const base = g.winRate !== null ? g.winRate : 0;
+      return Math.min(99, Math.round(base * 0.7 + Math.min(25, g.hrs * 3.5)));
+    }
+
+    function getAllSquads() {
+      const map = new Map();
+      [...SAMPLE_SQUADS, ...state.customSquads, ...liveSquads].forEach(s => {
+        if (s && s.code) map.set(s.code, s);
+      });
+      return Array.from(map.values());
+    }
+
+    function getAllPlayers() {
+      const stats = computeStats();
+      const myUid = currentUser?.uid || 'local-me';
+      const myEntry = {
+        uid: myUid,
+        isMe: true,
+        name: state.playerName,
+        tag: 'YOU',
+        level: state.level,
+        archetype: state.archetype,
+        weeklyXP: state.xp,
+        totalHours: stats.totalHours,
+        winRate: stats.winRate,
+        skillRating: Math.min(99, Math.round(stats.winRate * 0.75 + state.level * 1.4)),
+        streak: state.streakDays,
+        squads: state.mySquads,
+        genres: {
+          Shooter: getGenreMasteryScore('Shooter', stats),
+          Sandbox: getGenreMasteryScore('Sandbox', stats),
+          Simulation: getGenreMasteryScore('Simulation', stats),
+          Strategy: getGenreMasteryScore('Strategy', stats),
+          Racing: getGenreMasteryScore('Racing', stats),
+        }
+      };
+
+      const map = new Map();
+      SAMPLE_PLAYERS.forEach(p => map.set(p.uid, p));
+      livePlayers.forEach(p => { if (p && p.uid) map.set(p.uid, p); });
+      map.set(myUid, myEntry);
+      return Array.from(map.values());
+    }
+
+    function addXP(amount, reason) {
+      state.xp += amount;
+      heroPulse = true; party();
+      let leveledUp = false;
+      while (state.xp >= state.xpToNext) {
+        state.xp -= state.xpToNext;
+        state.level += 1;
+        state.xpToNext = Math.round(state.xpToNext * 1.15);
+        leveledUp = true;
+      }
+      updateHeader();
+      showToast(leveledUp ? `LEVEL UP! LVL ${state.level} (+${amount} XP)` : `+${amount} XP • ${reason}`);
+      syncMyLeaderboardProfile();
+    }
+
+    function updateHeader() {
+      const badge = document.getElementById('header-user-badge');
+      const streak = document.getElementById('streak-text');
+      if (badge) badge.textContent = `LVL ${state.level} • ${state.archetype.toUpperCase()}`;
+      if (streak) streak.textContent = `${state.streakDays}d`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function render() {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      state.weeklyBars = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(today); d.setDate(d.getDate() - 6 + i);
+        const mins = state.matches.filter(m => new Date(m.ts).toDateString() === d.toDateString()).reduce((a, m) => a + Number(m.duration), 0);
+        return { day: d.toLocaleDateString('en', { weekday: 'short' }), hrs: +(mins / 60).toFixed(1) };
+      });
+      state.matches.forEach(m => { const h = Math.floor((Date.now() - m.ts) / 36e5); m.timeAgo = h < 1 ? 'Just now' : h < 24 ? h + 'h ago' : Math.floor(h / 24) + 'd ago'; });
+      const played = new Set(state.matches.map(m => new Date(m.ts).toDateString()));
+      const day = new Date(); if (!played.has(day.toDateString())) day.setDate(day.getDate() - 1);
+      for (state.streakDays = 0; played.has(day.toDateString()); day.setDate(day.getDate() - 1)) state.streakDays++;
+      const top = computeStats().genres[0];
+      state.archetype = top ? `${top.genre} player` : 'New player';
+      saveAccount();
+      const container = document.getElementById('app-content');
+      updateHeader();
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === state.activeTab) {
+          btn.classList.add('text-accent');
+          btn.classList.remove('text-textMuted');
+        } else {
+          btn.classList.remove('text-accent');
+          btn.classList.add('text-textMuted');
+        }
+      });
+
+      if (state.activeTab === 'command') container.innerHTML = playZone() + renderCommandView();
+      if (state.activeTab === 'analytics') container.innerHTML = renderAnalyticsView();
+      if (state.activeTab === 'squads') container.innerHTML = renderSquadsView();
+      if (state.activeTab === 'quests') container.innerHTML = renderQuestsView();
+      if (state.activeTab === 'dna') container.innerHTML = renderDNAView();
+
+      if (state.activeTab === 'account') container.innerHTML = renderAccountView();
+      attachDynamicHandlers();
+      heroPulse = false;
+    }
+
+    function party() {
+      if (state.noParty) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement('i');
+        p.style.cssText = `position:fixed;top:-10px;left:${Math.random() * 100}vw;width:8px;height:12px;z-index:80;pointer-events:none;background:hsl(${Math.random() * 360} 90% 60%)`;
+        document.body.append(p);
+        p.animate([{ transform: 'none' }, { transform: `translateY(105vh) rotate(${Math.random() * 720}deg)` }], 1200 + Math.random() * 1200).onfinish = () => p.remove();
+      }
+    }
+
+    function clockText() {
+      const n = state.sessionStart ? Math.floor((Date.now() - state.sessionStart) / 1000) : 0;
+      return [n / 3600, n / 60 % 60, n % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':');
+    }
+    setInterval(() => { const el = document.getElementById('gx-clock'); if (el) el.textContent = clockText(); }, 500);
+
+    function playZone() {
+      const today = new Date().toDateString(), t = state.matches.filter(m => new Date(m.ts).toDateString() === today);
+      const [mission, done] = [['Log 1 game today', t.length > 0], ['Win 1 game today', t.some(m => m.result === 'W')], ['Play 2 different games today', new Set(t.map(m => m.game)).size > 1]][Math.floor(Date.now() / 864e5) % 3];
+      const week = dnaData('week');
+      const badges = [['🎮 First game', state.matches.length > 0], ['💯 10 games', state.matches.length >= 10], ['🔥 3-day streak', state.streakDays >= 3], ['🏆 5 wins', computeStats().wins >= 5], ['🧭 All-rounder', computeStats().genres.length >= 3], ['🤝 Squad up', state.mySquads.length > 0], ['🧘 Balanced week', week.list.length >= 3 && week.total <= state.weeklyCapHours * 60]];
+      const btn = (act, label) => `<button data-gx="${act}" class="rounded-xl bg-accent px-3 py-3 text-sm font-bold text-accentText active:scale-95 transition-transform">${label}</button>`;
+      return `<section class="theme-card rounded-2xl p-4 space-y-3">
+        <h2 class="theme-heading text-sm font-bold">Play zone</h2>
+        <p id="gx-clock" class="text-4xl font-extrabold text-center">${clockText()}</p>
+        <div class="grid grid-cols-2 gap-2">${state.sessionStart ? btn('stop', '⏹ Stop and log') : btn('start', '▶ Start playing')}${btn('reset', '↺ Reset')}</div>
+        <div class="flex items-center justify-between gap-2 text-xs"><span><b>Daily mission:</b> ${mission}</span>${state.missionDay === today ? '<span class="text-success font-bold">Claimed ✓</span>' : done ? btn('claim', 'Claim +30 XP') : '<span class="text-textMuted">+30 XP</span>'}</div>
+        <div class="flex flex-wrap gap-1.5">${badges.map(([name, got]) => `<span class="rounded-full border px-2 py-1 text-[11px] ${got ? 'border-accent bg-accentSoft font-bold' : 'border-borderCol opacity-40'}">${name}</span>`).join('')}</div>
+        <div class="flex items-center justify-between text-xs"><span>Weekly limit: <b>${state.weeklyCapHours}h</b></span><span class="flex gap-1">${btn('less', '−')}${btn('more', '+')}</span></div>
+      </section>`;
+    }
+
+    document.getElementById('app-content').addEventListener('click', e => {
+      const act = e.target.closest('[data-gx]')?.dataset.gx;
+      if (!act) return;
+      if (act === 'start') state.sessionStart = Date.now();
+      if (act === 'reset') delete state.sessionStart;
+      if (act === 'stop') {
+        const mins = Math.min(480, Math.max(5, Math.round((Date.now() - state.sessionStart) / 60000)));
+        delete state.sessionStart;
+        render();
+        document.getElementById('open-log-btn').click();
+        document.getElementById('log-duration-input').value = mins;
+        return;
+      }
+      if (act === 'less') state.weeklyCapHours = Math.max(1, state.weeklyCapHours - 1);
+      if (act === 'more') state.weeklyCapHours = Math.min(40, state.weeklyCapHours + 1);
+      if (act === 'claim') { state.missionDay = new Date().toDateString(); addXP(30, 'Mission complete'); }
+      render();
+    });
+    
+
+    function renderAccountView() {
+      const card = (title, body) => `<section class="theme-card rounded-2xl p-4 space-y-2"><h2 class="theme-heading text-sm font-bold">${title}</h2>${body}</section>`;
+      const btn = (act, label, color = 'bg-accent text-accentText') => `<button data-me="${act}" class="w-full rounded-xl ${color} py-3 text-sm font-bold">${label}</button>`;
+      const input = (id, hint) => `<input id="${id}" type="password" placeholder="${hint}" class="w-full rounded-xl border border-borderCol bg-surfaceAlt px-3 py-3 text-base">`;
+      return `<h1 class="theme-heading text-lg font-extrabold">My ID</h1>
+        ${card('Signed in as', `<p class="text-2xl font-extrabold">${esc(account || '')}</p><p class="text-xs text-textSecondary">Level ${state.level}, ${state.matches.length} games logged</p>${btn('logout', 'Log out or switch account')}`)}
+        ${card('Settings', btn('theme', 'Change theme') + btn('party', 'Confetti: ' + (state.noParty ? 'off' : 'on')) + btn('download', 'Download my data'))}
+        ${card('Password and danger zone', input('me-pw', 'Current password') + input('me-new', 'New password (8 or more)') + btn('password', 'Change password') + `<p class="text-xs text-textSecondary">To delete your account, enter your current password and type YES below. This cannot be undone.</p><input id="me-yes" placeholder="Type YES" class="w-full rounded-xl border border-borderCol bg-surfaceAlt px-3 py-3 text-base">` + btn('delete', 'Delete my account forever', 'border-2 border-current text-danger'))}`;
+    }
+
+    async function accountAction(act) {
+      if (act === 'logout') return document.getElementById('logout-btn').click();
+      if (act === 'theme') return document.getElementById('open-theme-btn').click();
+      if (act === 'party') { state.noParty = !state.noParty; return render(); }
+      if (act === 'download') {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+        link.download = 'gexo-data.json';
+        return link.click();
+      }
+      const pw = document.getElementById('me-pw').value, next = document.getElementById('me-new').value;
+      if (act === 'password' && next.length < 8) return showToast('New password needs 8 or more characters.');
+      if (act !== 'password' && document.getElementById('me-yes').value !== 'YES') return showToast('Type YES to confirm.');
+      let fb;
+      if (firebaseReady) {
+        fb = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+        currentUser = (await signInWithEmailAndPassword(auth, currentUser.email, pw)).user;
+      } else {
+        const me = readLocal()[account];
+        if (!me || me.hash !== await hash(me.salt + pw)) return showToast('Wrong password.');
+      }
+      if (act === 'password') {
+        if (firebaseReady) await fb.updatePassword(currentUser, next);
+        else { const all = readLocal(); all[account].hash = await hash(all[account].salt + next); writeLocal(all); }
+        render(); return showToast('Password changed.');
+      }
+      const id = account, online = firebaseReady;
+      account = null; firebaseReady = false;
+      try {
+        if (online) {
+          const { deleteDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard_players', currentUser.uid));
+          await deleteDoc(doc(db, 'users', currentUser.uid));
+          await fb.deleteUser(currentUser);
+        } else { const all = readLocal(); delete all[id]; writeLocal(all); }
+      } catch (e) { account = id; firebaseReady = online; throw e; }
+      try { localStorage.removeItem('gexo-session'); } catch (e) {}
+      location.reload();
+    }
+
+    document.getElementById('app-content').addEventListener('click', e => {
+      const act = e.target.closest('[data-me]')?.dataset.me;
+      if (act) accountAction(act).catch(err => showToast(err.code === 'auth/invalid-credential' ? 'Wrong password.' : 'That did not work. Try again.'));
+    });
+    document.querySelector('[data-tab="account"]').addEventListener('click', () => { state.activeTab = 'account'; render(); });
+
+    // 1. COMMAND TAB
+    function renderCommandView() {
+      const stats = computeStats();
+      const weekHrs = +(dnaData('week').total / 60).toFixed(1);
+      const capPct = Math.min(100, Math.round(weekHrs / state.weeklyCapHours * 100));
+      const topGenres = stats.genres.slice(0, 3);
+      const players = getAllPlayers().sort((a, b) => b.skillRating - a.skillRating);
+      const myRank = players.findIndex(p => p.isMe) + 1;
+
+      const insight = !state.matches.length ? 'Tap + to log your first game.' : stats.genres.find(g => g.winRate !== null && g.winRate < 50)
+        ? `High win rate in ${stats.topGenre}—try capping ${stats.genres.find(g => g.winRate !== null && g.winRate < 50).genre} hours to stay sharp.`
+        : `Locked in: ${stats.topGenre} is carrying your ${stats.winRate}% weekly win rate.`;
+
+      return `
+        <div class="tab-view space-y-4">
+          <section class="theme-card relative overflow-hidden rounded-2xl p-4 ${heroPulse ? 'xp-pulse border-accent' : ''}">
+            <div class="flex items-start justify-between relative z-10">
+              <div>
+                <div class="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.16em] text-accent font-semibold">
+                  <span>◆</span> GEXO Gamer DNA
+                </div>
+                <h1 class="theme-heading text-xl font-extrabold text-textPrimary tracking-tight mt-0.5">${state.archetype}</h1>
+              </div>
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-surfaceAlt border border-borderCol text-textPrimary">
+                LVL <span class="text-accent">${state.level}</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-4 relative z-10">
+              <div class="bg-surfaceAlt border border-borderCol rounded-xl p-3">
+                <div class="text-[10px] font-mono text-textSecondary uppercase tracking-wider">Win Rate</div>
+                <div class="flex items-baseline gap-1.5 mt-1">
+                  <span class="font-mono text-xl font-bold text-success">${stats.winRate}%</span>
+                  <span class="text-[10px] font-mono text-textMuted">W/L</span>
+                </div>
+              </div>
+              <div class="bg-surfaceAlt border border-borderCol rounded-xl p-3">
+                <div class="text-[10px] font-mono text-textSecondary uppercase tracking-wider">Gaming Time</div>
+                <div class="flex items-baseline gap-1 mt-1">
+                  <span class="font-mono text-xl font-bold text-textPrimary">${weekHrs}h</span>
+                  <span class="text-[10px] font-mono text-textMuted">/ ${state.weeklyCapHours}h</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 relative z-10">
+              <div class="flex justify-between text-[10px] font-mono text-textSecondary mb-1.5">
+                <span>XP TO LVL ${state.level + 1}</span>
+                <span class="text-accent font-semibold">${state.xp} / ${state.xpToNext} XP</span>
+              </div>
+              <div class="w-full h-2 bg-surfaceAlt rounded-full overflow-hidden border border-borderCol">
+                <div class="h-full bg-accent rounded-full transition-all duration-500" style="width: ${stats.xpPct}%"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="theme-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-textPrimary">Genre Breakdown</h2>
+              <span class="font-mono text-[10px] text-textSecondary">${capPct}% OF CAP</span>
+            </div>
+            <div class="w-full h-3 bg-surfaceAlt rounded-full overflow-hidden flex border border-borderCol">
+              ${topGenres.map(g => `<div class="${getGenreColor(g.genre).bg} h-full transition-all duration-500" style="width: ${g.pct}%"></div>`).join('')}
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-3">
+              ${topGenres.map(g => {
+                const c = getGenreColor(g.genre);
+                return `
+                  <div class="flex items-center gap-1.5 bg-surfaceAlt border border-borderCol rounded-lg px-2 py-1.5">
+                    <span class="${c.text}">${getGenreIcon(g.genre, 13)}</span>
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-semibold text-textPrimary truncate">${g.genre}</div>
+                      <div class="text-[10px] font-mono text-textSecondary">${g.pct}%</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <p class="text-[11px] text-textSecondary mt-3 leading-relaxed border-t border-borderCol pt-2.5">
+              <span class="text-accent font-mono font-semibold">INSIGHT:</span> ${insight}
+            </p>
+          </section>
+
+          <section class="theme-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-textPrimary">Active Quests</h2>
+              <button data-nav-jump="quests" class="text-[10px] font-mono text-accent font-semibold hover:underline">VIEW ALL →</button>
+            </div>
+            <div class="space-y-2">
+              ${state.quests.slice(0, 3).map(q => renderQuestRow(q)).join('')}
+            </div>
+          </section>
+
+          <section class="theme-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-textPrimary">Match Log</h2>
+              <span class="text-[10px] font-mono text-textMuted">${state.matches.length} LOGGED</span>
+            </div>
+            <div class="space-y-2">
+              ${state.matches.slice(0, 4).map(m => renderMatchRow(m)).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderQuestRow(q) {
+      const c = getGenreColor(q.genre);
+      return `
+        <button data-quest-id="${q.id}" class="quest-toggle w-full text-left flex items-center justify-between gap-3 bg-surfaceAlt border ${q.done ? 'border-success/40 bg-success/5' : 'border-borderCol hover:border-accent/50'} rounded-xl px-3 py-2.5 transition-all">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${q.done ? 'bg-success border-success text-white' : 'border-textMuted/60 text-transparent'}">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs font-medium truncate ${q.done ? 'line-through text-textMuted' : 'text-textPrimary'}">${q.title}</div>
+              <div class="flex items-center gap-1 mt-0.5 text-[10px] font-mono ${c.text}">
+                ${getGenreIcon(q.genre, 10)} <span>${q.genre}</span>
+              </div>
+            </div>
+          </div>
+          <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md shrink-0 ${q.done ? 'bg-success/10 text-success' : 'bg-accentSoft text-accent border border-accent/20'}">
+            +${q.xp} XP
+          </span>
+        </button>
+      `;
+    }
+
+    function renderMatchRow(m) {
+      const c = getGenreColor(m.genre);
+      const resBadge = m.result === 'W'
+        ? 'bg-success/10 text-success border-success/30'
+        : m.result === 'L'
+          ? 'bg-danger/10 text-danger border-danger/30'
+          : 'bg-surface border-borderCol text-textSecondary';
+      const moodColor = m.mood === 'Cracked' ? 'text-accent' : m.mood === 'Tilted' ? 'text-danger' : 'text-success';
+      return `
+        <div class="flex items-center justify-between bg-surfaceAlt border border-borderCol rounded-xl px-3 py-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${c.badge}">
+              ${getGenreIcon(m.genre, 15)}
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-textPrimary truncate">${m.game}</div>
+              <div class="text-[10px] font-mono text-textSecondary flex items-center gap-1.5">
+                <span>${m.duration}m</span><span>•</span><span class="${moodColor}">${m.mood}</span>
+              </div>
+            </div>
+          </div>
+          <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded border ${resBadge}">${m.result}</span>
+        </div>
+      `;
+    }
+
+    // 2. ANALYTICS TAB
+    function renderAnalyticsView() {
+      const stats = computeStats();
+      const x = dnaData(state.analyticsRange);
+      const displayHours = +(x.total / 60).toFixed(1);
+      const displayCap = +(state.weeklyCapHours * x.days / 7).toFixed(0);
+      const maxBar = Math.max(3, ...state.weeklyBars.map(b => b.hrs));
+
+      return `
+        <div class="tab-view space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="theme-heading text-lg font-extrabold text-textPrimary tracking-tight">Analytics</h1>
+              <p class="text-[11px] font-mono text-textSecondary">PLAYTIME & SKILL GAPS</p>
+            </div>
+            <div class="flex bg-surface border border-borderCol p-0.5 rounded-xl">
+              ${['day', 'week', 'month'].map(r => `
+                <button data-range="${r}" class="range-btn px-2.5 py-1 rounded-lg font-mono text-[10px] uppercase font-bold transition-colors ${state.analyticsRange === r ? 'bg-accent text-accentText' : 'text-textSecondary hover:text-textPrimary'}">${r}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="theme-card rounded-2xl p-3">
+              <div class="text-[10px] font-mono text-textSecondary">PLAYTIME</div>
+              <div class="font-mono text-lg font-bold text-textPrimary mt-0.5">${displayHours}h</div>
+            </div>
+            <div class="theme-card rounded-2xl p-3">
+              <div class="text-[10px] font-mono text-textSecondary">LIMIT</div>
+              <div class="font-mono text-lg font-bold text-accent mt-0.5">${displayCap}h</div>
+            </div>
+            <div class="theme-card rounded-2xl p-3">
+              <div class="text-[10px] font-mono text-textSecondary">WIN RATE</div>
+              <div class="font-mono text-lg font-bold text-success mt-0.5">${stats.winRate}%</div>
+            </div>
+          </div>
+
+          <section class="theme-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-textPrimary">Playtime vs. Daily Limit (2h)</h2>
+              <span class="font-mono text-[10px] text-accent font-semibold uppercase">${state.analyticsRange}</span>
+            </div>
+            <div class="relative h-36 flex items-end justify-between gap-2 pt-4">
+              <div class="absolute left-0 right-0 border-t border-dashed border-danger/60 pointer-events-none" style="bottom: ${(2 / maxBar) * 100}%">
+                <span class="absolute right-0 -top-4 font-mono text-[9px] text-danger font-semibold">2h cap</span>
+              </div>
+              ${state.weeklyBars.map(b => {
+                const scaled = b.hrs;
+                const hPct = Math.min(100, Math.round((scaled / maxBar) * 100));
+                const over = scaled > 2;
+                return `
+                  <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end z-10">
+                    <div class="font-mono text-[9px] text-textSecondary">${scaled > 0 ? scaled : ''}</div>
+                    <div class="w-full max-w-[28px] rounded-t-lg transition-all duration-500 ${over ? 'bg-danger/85' : 'bg-accent/85'}" style="height: ${Math.max(4, hPct)}%"></div>
+                    <div class="font-mono text-[10px] text-textMuted">${b.day}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="theme-card rounded-2xl p-4">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-textPrimary mb-3">Genre Mastery & Skill Gaps</h2>
+            <div class="space-y-3">
+              ${stats.genres.map(g => {
+                const c = getGenreColor(g.genre);
+                const wr = g.winRate !== null ? g.winRate : 0;
+                const isGap = g.winRate !== null && g.winRate < 50;
+                return `
+                  <div class="bg-surfaceAlt border border-borderCol rounded-xl p-3">
+                    <div class="flex items-center justify-between mb-2">
+                      <div class="flex items-center gap-2">
+                        <span class="${c.text}">${getGenreIcon(g.genre, 15)}</span>
+                        <span class="text-xs font-bold text-textPrimary">${g.genre}</span>
+                        <span class="font-mono text-[10px] text-textMuted">${g.hrs}h</span>
+                      </div>
+                      <span class="font-mono text-[11px] font-bold ${isGap ? 'text-danger' : 'text-success'}">
+                        ${g.winRate !== null ? `${g.winRate}% WR` : 'CHILL'}
+                      </span>
+                    </div>
+                    <div class="w-full h-1.5 bg-surface rounded-full overflow-hidden">
+                      <div class="h-full rounded-full ${isGap ? 'bg-danger' : 'bg-success'}" style="width: ${wr}%"></div>
+                    </div>
+                    ${isGap ? `<div class="mt-2 text-[10px] font-mono text-danger font-semibold flex items-center gap-1">Needs practice</div>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // 3. ONLINE LEADERBOARD & SQUADS TAB
+    function renderSquadsView() {
+      const all = getAllSquads();
+      const squads = state.mySquads.map(c => all.find(q => q.code === c) || { code: c, name: c, focus: 'Shooter' });
+      if (!state.mySquads.includes(state.lbScope)) state.lbScope = state.mySquads[0] || '';
+      let players = getAllPlayers();
+
+      players = players.filter(p => (p.squads || []).includes(state.lbScope));
+
+      const sortFn = {
+        skill: (a, b) => b.skillRating - a.skillRating,
+        time: (a, b) => b.totalHours - a.totalHours,
+        xp: (a, b) => b.weeklyXP - a.weeklyXP,
+        genre: (a, b) => (b.genres?.[state.lbGenre] || 0) - (a.genres?.[state.lbGenre] || 0),
+      }[state.lbMetric];
+
+      players.sort(sortFn);
+
+      const getMetricDisplay = (p) => {
+        if (state.lbMetric === 'skill') return { val: p.skillRating, sub: `${p.winRate}% WR`, color: 'text-success' };
+        if (state.lbMetric === 'time') return { val: `${p.totalHours}h`, sub: `${p.streak}d streak`, color: 'text-accent' };
+        if (state.lbMetric === 'xp') return { val: `${p.weeklyXP}`, sub: `LVL ${p.level}`, color: 'text-amberCol' };
+        return { val: p.genres?.[state.lbGenre] || 0, sub: state.lbGenre, color: getGenreColor(state.lbGenre).text };
+      };
+
+      const activeSquadObj = squads.find(s => s.code === state.lbScope);
+
+      return `
+        <div class="tab-view space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="theme-heading text-lg font-extrabold text-textPrimary tracking-tight">Leaderboard & Squads</h1>
+              <p class="text-[11px] font-mono text-textSecondary">SQUAD RANKINGS • ${firebaseReady ? 'LIVE SYNC' : 'TEST MODE'}</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button id="open-join-squad-btn" class="px-2.5 py-1.5 rounded-xl bg-surface border border-borderCol hover:border-accent text-[10px] font-mono font-bold text-textPrimary">JOIN</button>
+              <button id="open-create-squad-btn" class="px-2.5 py-1.5 rounded-xl bg-accent text-accentText text-[10px] font-mono font-bold accent-glow">+ SQUAD</button>
+            </div>
+          </div>
+
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            
+            ${squads.map(s => `
+              <button data-scope="${s.code}" class="scope-btn shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-[11px] font-bold border transition-colors ${state.lbScope === s.code ? 'bg-accent text-accentText border-accent' : 'bg-surface text-textSecondary border-borderCol hover:text-textPrimary'}">
+                ${getGenreIcon(s.focus, 11)}
+                ${s.name}
+              </button>
+            `).join('')}
+          </div>
+
+          ${activeSquadObj ? `
+            <div class="theme-card border-accent/40 rounded-2xl p-3 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-mono text-accent font-semibold uppercase">SQUAD INVITE CODE</div>
+                <div class="text-sm font-extrabold text-textPrimary mt-0.5">${activeSquadObj.name} <span class="font-mono text-xs text-textSecondary">• ${players.length} members</span></div>
+              </div>
+              <button data-copy-code="${activeSquadObj.code}" class="copy-code-btn font-mono text-xs font-bold px-3 py-1.5 rounded-xl bg-accentSoft border border-accent/30 text-accent">
+                ${activeSquadObj.code}
+              </button>
+            </div>
+          ` : ''}
+
+          <div class="grid grid-cols-4 gap-1.5 bg-surface border border-borderCol p-1 rounded-2xl">
+            <button data-metric="skill" class="metric-btn py-1.5 rounded-xl font-mono text-[10px] font-bold transition-colors ${state.lbMetric === 'skill' ? 'bg-accentSoft text-accent border border-accent/30' : 'text-textSecondary'}">Skill</button>
+            <button data-metric="time" class="metric-btn py-1.5 rounded-xl font-mono text-[10px] font-bold transition-colors ${state.lbMetric === 'time' ? 'bg-accentSoft text-accent border border-accent/30' : 'text-textSecondary'}">Time</button>
+            <button data-metric="xp" class="metric-btn py-1.5 rounded-xl font-mono text-[10px] font-bold transition-colors ${state.lbMetric === 'xp' ? 'bg-accentSoft text-accent border border-accent/30' : 'text-textSecondary'}">XP</button>
+            <button data-metric="genre" class="metric-btn py-1.5 rounded-xl font-mono text-[10px] font-bold transition-colors ${state.lbMetric === 'genre' ? 'bg-accentSoft text-accent border border-accent/30' : 'text-textSecondary'}">Genre</button>
+          </div>
+
+          ${state.lbMetric === 'genre' ? `
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              ${['Shooter', 'Sandbox', 'Simulation', 'Strategy', 'Racing'].map(g => `
+                <button data-lb-genre="${g}" class="lb-genre-btn shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-lg font-mono text-[10px] font-bold border ${state.lbGenre === g ? getGenreColor(g).badge : 'bg-surface border-borderCol text-textSecondary'}">
+                  ${getGenreIcon(g, 11)} ${g}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <section class="space-y-2">
+            ${players.length === 0 ? `
+              <div class="theme-card rounded-2xl p-6 text-center text-xs font-mono text-textSecondary">
+                ${state.lbScope ? 'No members yet. Share the code!' : 'Create a squad or join one with a code.'}
+              </div>
+            ` : players.map((p, idx) => {
+              const rank = idx + 1;
+              const m = getMetricDisplay(p);
+              const rankBadge = rank === 1 ? 'text-amberCol border-amberCol/40 bg-amberCol/10'
+                : rank === 2 ? 'text-textPrimary border-borderCol bg-surfaceAlt'
+                : rank === 3 ? 'text-orange-600 border-orange-500/40 bg-orange-500/10'
+                : 'text-textMuted border-borderCol bg-surfaceAlt';
+              return `
+                <div class="flex items-center justify-between rounded-2xl p-3 border transition-all ${p.isMe ? 'bg-accentSoft border-accent/50' : 'bg-surface border-borderCol'}">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-8 h-8 rounded-xl border font-mono text-xs font-extrabold flex items-center justify-center shrink-0 ${rankBadge}">
+                      #${rank}
+                    </div>
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-bold text-textPrimary truncate">${p.name}</span>
+                        ${p.isMe ? `<span class="font-mono text-[9px] px-1.5 py-0.5 rounded bg-accent text-accentText font-extrabold">YOU</span>` : ''}
+                      </div>
+                      <div class="text-[10px] font-mono text-textSecondary truncate mt-0.5">
+                        LVL ${p.level} • ${p.archetype}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0 ml-2">
+                    <div class="font-mono text-sm font-extrabold ${m.color}">${m.val}</div>
+                    <div class="font-mono text-[9px] text-textMuted uppercase">${m.sub}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    // 4. QUESTS TAB
+    function renderQuestsView() {
+      const completed = state.quests.filter(q => q.done).length;
+      return `
+        <div class="tab-view space-y-4">
+          <div>
+            <h1 class="theme-heading text-lg font-extrabold text-textPrimary tracking-tight">Daily Quests</h1>
+            <p class="text-[11px] font-mono text-textSecondary">${completed} / ${state.quests.length} COMPLETED</p>
+          </div>
+          <form id="new-quest-form" class="theme-card rounded-2xl p-4 space-y-3">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-accent font-semibold">◆ Create New Quest</div>
+            <input id="new-quest-input" type="text" required placeholder="e.g., Win 2 Valorant matches, max 90m..." class="w-full bg-surfaceAlt border border-borderCol focus:border-accent rounded-xl px-3.5 py-2.5 text-sm text-textPrimary placeholder:text-textMuted outline-none" />
+            <div class="flex gap-2">
+              <select id="new-quest-genre" class="flex-1 bg-surfaceAlt border border-borderCol rounded-xl px-3 py-2 text-xs text-textPrimary outline-none">
+                <option value="Shooter">Shooter</option>
+                <option value="Sandbox">Sandbox</option>
+                <option value="Simulation">Simulation</option>
+                <option value="Racing">Racing</option>
+                <option value="Strategy">Strategy</option>
+              </select>
+              <button type="submit" class="px-4 py-2 rounded-xl bg-accent text-accentText font-bold text-xs tracking-wide accent-glow">+ ADD (+50 XP)</button>
+            </div>
+          </form>
+          <section class="space-y-2.5">
+            ${state.quests.map(q => renderQuestRow(q)).join('')}
+          </section>
+        </div>
+      `;
+    }
+
+    // DNA TAB, computed from real dated game logs
+    const hm = n => `${Math.floor(Math.round(n) / 60)}h ${Math.round(n) % 60}m`;
+    const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+    function dnaData(range) {
+      const days = { day: 1, week: 7, month: 30 }[range];
+      const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - days + 1);
+      const from = +start, prevFrom = from - days * 864e5;
+      const list = state.matches.filter(m => m.ts >= from);
+      const mins = a => a.reduce((t, m) => t + Number(m.duration), 0);
+      const wr = a => { const r = a.filter(m => m.result !== 'P'); return r.length ? Math.round(r.filter(m => m.result === 'W').length / r.length * 100) : null; };
+      const group = key => Object.entries(list.reduce((o, m) => ((o[key(m)] ||= []).push(m), o), {}))
+        .map(([name, a]) => ({ name, n: a.length, mins: mins(a), wr: wr(a) })).sort((a, b) => b.mins - a.mins);
+      const bars = Array.from({ length: days }, (_, i) => { const d = new Date(from); d.setDate(d.getDate() + i);
+        return { d, mins: mins(list.filter(m => new Date(m.ts).toDateString() === d.toDateString())) }; });
+      const part = m => { const h = new Date(m.ts).getHours(); return h < 5 ? 'Late night' : h < 12 ? 'Morning' : h < 17 ? 'Afternoon' : h < 21 ? 'Evening' : 'Night'; };
+      return { days, list, bars, total: mins(list), prev: mins(state.matches.filter(m => m.ts >= prevFrom && m.ts < from)),
+        longest: Math.max(0, ...list.map(m => +m.duration)), wr: wr(list),
+        genres: group(m => m.genre), games: group(m => m.game), moods: group(m => m.mood), times: group(part) };
+    }
+
+    function renderDNAView() {
+      const r = state.dnaRange, x = dnaData(r);
+      const label = { day: 'Today', week: 'Last 7 days', month: 'Last 30 days' }[r];
+      const before = { day: 'yesterday', week: 'the 7 days before', month: 'the 30 days before' }[r];
+      const card = (title, body) => `<div class="theme-card rounded-3xl p-4"><h2 class="theme-heading font-bold text-sm mb-3">${title}</h2>${body}</div>`;
+      const rows = a => a.map(g => `<div class="mb-2.5"><div class="flex justify-between gap-2 text-xs"><span class="font-semibold">${esc(g.name)}</span><span class="text-textSecondary">${hm(g.mins)}, ${g.n} played${g.wr === null ? '' : `, ${g.wr}% wins`}</span></div><div class="h-1.5 mt-1 rounded-full bg-surfaceAlt"><div class="h-full rounded-full bg-accent" style="width:${x.total ? g.mins / x.total * 100 : 0}%"></div></div></div>`).join('') || '<p class="text-xs text-textMuted">Log a game with + to fill this in.</p>';
+      const say = (title, test) => { const a = x.genres.filter(g => g.wr !== null && test(g.wr)); return `<p class="text-xs mb-1.5"><b>${title}:</b> ${a.length ? a.map(g => esc(g.name)).join(', ') : 'nothing here yet'}</p>`; };
+      const diff = x.total - x.prev, max = Math.max(60, ...x.bars.map(b => b.mins)), cap = state.weeklyCapHours * 60 * x.days / 7;
+      return `<div class="space-y-3">
+        <div class="flex justify-between items-center"><h1 class="theme-heading text-lg font-extrabold">Gamer DNA</h1><div class="flex gap-1">${[['day', 'Day'], ['week', '1W'], ['month', '1M']].map(([k, t]) => `<button data-dna-range="${k}" class="dna-range-btn px-3 py-1 rounded-lg text-xs font-bold ${r === k ? 'bg-accent text-accentText' : 'bg-surfaceAlt text-textSecondary'}">${t}</button>`).join('')}</div></div>
+        ${card('Gaming time', `<div class="text-3xl font-extrabold">${hm(x.total)}</div>
+          <p class="text-xs text-textSecondary">${label}. ${x.prev ? `${hm(Math.abs(diff))} ${diff >= 0 ? 'more' : 'less'} than ${before}.` : 'No earlier games to compare yet.'}</p>
+          <div class="flex items-end gap-0.5 h-20 mt-3">${x.bars.map(b => `<div class="flex-1 rounded-t bg-accent" title="${b.d.toDateString()}: ${hm(b.mins)}" style="height:${b.mins / max * 100}%;min-height:2px"></div>`).join('')}</div>
+          <p class="text-xs mt-3">Games: ${x.list.length}. Daily average: ${hm(x.total / x.days)}. Longest: ${hm(x.longest)}. Win rate: ${x.wr === null ? 'none yet' : x.wr + '%'}.</p>
+          <p class="text-xs mt-1 font-semibold ${x.total > cap ? 'text-danger' : 'text-success'}">${x.total > cap ? `${hm(x.total - cap)} over your limit. Time for a break.` : `${hm(cap - x.total)} left in your limit.`}</p>`)}
+        ${card('Your skills', say('Good at', w => w >= 60) + say('Could score more', w => w >= 40 && w < 60) + say('Needs practice', w => w < 40))}
+        ${card('Game types you play', rows(x.genres))}
+        ${card('Your games', rows(x.games))}
+        ${card('When you play', rows(x.times))}
+        ${card('Mood and results', rows(x.moods))}
+        <button id="copy-dna-btn" class="w-full py-3.5 rounded-2xl bg-accent text-accentText font-bold text-sm">Copy DNA card</button></div>`;
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      render();
+      document.getElementById('app-content').scrollTop = 0;
+    }
+
+    function attachDynamicHandlers() {
+      document.querySelectorAll('[data-nav-jump]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.navJump));
+      });
+
+      document.querySelectorAll('.quest-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = state.quests.find(item => item.id === Number(btn.dataset.questId));
+          if (!q) return;
+          q.done = !q.done;
+          if (q.done) addXP(q.xp, 'Quest Complete');
+          else state.xp = Math.max(0, state.xp - q.xp);
+          render();
+        });
+      });
+
+      document.querySelectorAll('.range-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.analyticsRange = btn.dataset.range;
+          render();
+        });
+      });
+
+      document.querySelectorAll('.dna-range-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dnaRange = btn.dataset.dnaRange;
+          render();
+        });
+      });
+
+      document.querySelectorAll('.scope-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lbScope = btn.dataset.scope;
+          render();
+        });
+      });
+      document.querySelectorAll('.metric-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lbMetric = btn.dataset.metric;
+          render();
+        });
+      });
+      document.querySelectorAll('.lb-genre-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lbGenre = btn.dataset.lbGenre;
+          render();
+        });
+      });
+
+      document.querySelectorAll('.copy-code-btn').forEach(btn => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copyCode, `Copied Code: ${btn.dataset.copyCode}`));
+      });
+
+      const openCreateSquad = document.getElementById('open-create-squad-btn');
+      const openJoinSquad = document.getElementById('open-join-squad-btn');
+      const squadModal = document.getElementById('squad-modal');
+      const createForm = document.getElementById('create-squad-form');
+      const joinForm = document.getElementById('join-squad-form');
+      const modalTitle = document.getElementById('squad-modal-title');
+
+      if (openCreateSquad) {
+        openCreateSquad.addEventListener('click', () => {
+          modalTitle.textContent = 'Create Gaming Squad';
+          createForm.classList.remove('hidden');
+          joinForm.classList.add('hidden');
+          squadModal.classList.remove('hidden');
+        });
+      }
+      if (openJoinSquad) {
+        openJoinSquad.addEventListener('click', () => {
+          modalTitle.textContent = 'Join Gaming Squad';
+          joinForm.classList.remove('hidden');
+          createForm.classList.add('hidden');
+          squadModal.classList.remove('hidden');
+        });
+      }
+
+      const qForm = document.getElementById('new-quest-form');
+      if (qForm) {
+        qForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('new-quest-input');
+          const genre = document.getElementById('new-quest-genre').value;
+          const title = input.value.trim();
+          if (!title) return;
+          state.quests.unshift({ id: Date.now(), title, xp: 50, done: false, genre });
+          showToast('New Quest Added');
+          render();
+        });
+      }
+
+      const copyBtn = document.getElementById('copy-dna-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const x = dnaData(state.dnaRange);
+          const text = `GEXO DNA (${state.dnaRange})\nGaming time: ${hm(x.total)}\nGames: ${x.list.length}\nWin rate: ${x.wr ?? '-'}%\nTop type: ${x.genres[0]?.name ?? '-'}`;
+          copyText(text, 'DNA Card Copied!');
+        });
+      }
+    }
+
+    function copyText(text, toastMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(toastMsg);
+      } catch (err) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Theme Modal Controls
+    const themeModal = document.getElementById('theme-modal');
+    document.getElementById('open-theme-btn').addEventListener('click', () => {
+      renderThemeOptions(getSavedTheme());
+      themeModal.classList.remove('hidden');
+    });
+    document.getElementById('close-theme-btn').addEventListener('click', () => themeModal.classList.add('hidden'));
+    themeModal.addEventListener('click', (e) => { if (e.target === themeModal) themeModal.classList.add('hidden'); });
+
+    // Bottom Nav
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Squad Modal Submit Handlers
+    const squadModal = document.getElementById('squad-modal');
+    document.getElementById('close-squad-btn').addEventListener('click', () => squadModal.classList.add('hidden'));
+    squadModal.addEventListener('click', (e) => { if (e.target === squadModal) squadModal.classList.add('hidden'); });
+
+    document.getElementById('create-squad-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('squad-name-input').value.trim();
+      const focus = document.getElementById('squad-focus-input').value;
+      if (!name) return;
+      const code = name.replace(/[^A-Z0-9]/gi, '').slice(0, 4).toUpperCase() + '-' + Math.floor(10 + Math.random() * 89);
+      const newSquad = { id: code, name, code, focus, memberCount: 1 };
+      state.customSquads.push(newSquad);
+      if (!state.mySquads.includes(code)) state.mySquads.push(code);
+      state.lbScope = code;
+
+      if (firebaseReady && db) {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'squads', code), newSquad);
+          await syncMyLeaderboardProfile();
+        } catch (err) { console.warn(err); }
+      }
+
+      document.getElementById('squad-name-input').value = '';
+      squadModal.classList.add('hidden');
+      showToast(`Squad Created • ${code}`);
+      render();
+    });
+
+    document.getElementById('join-squad-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('join-code-input').value.trim().toUpperCase();
+      if (!code) return;
+      if (!state.mySquads.includes(code)) state.mySquads.push(code);
+      state.lbScope = code;
+      await syncMyLeaderboardProfile();
+      document.getElementById('join-code-input').value = '';
+      squadModal.classList.add('hidden');
+      showToast(`Joined Squad • ${code}`);
+      render();
+    });
+
+    // Quick Log Modal Controls
+    const logModal = document.getElementById('log-modal');
+    document.getElementById('open-log-btn').addEventListener('click', () => logModal.classList.remove('hidden'));
+    document.getElementById('close-log-btn').addEventListener('click', () => logModal.classList.add('hidden'));
+    logModal.addEventListener('click', (e) => { if (e.target === logModal) logModal.classList.add('hidden'); });
+
+    document.querySelectorAll('.game-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.getElementById('log-game-input').value = pill.dataset.game;
+        document.getElementById('log-genre-input').value = pill.dataset.genre;
+      });
+    });
+
+    document.querySelectorAll('.result-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedResult = btn.dataset.result;
+        document.querySelectorAll('.result-btn').forEach(b => {
+          b.className = 'result-btn py-2 rounded-xl border border-borderCol bg-surfaceAlt text-textSecondary font-mono text-xs font-bold';
+        });
+        if (selectedResult === 'W') btn.className = 'result-btn py-2 rounded-xl border border-success/50 bg-success/10 text-success font-mono text-xs font-bold';
+        if (selectedResult === 'L') btn.className = 'result-btn py-2 rounded-xl border border-danger/50 bg-danger/10 text-danger font-mono text-xs font-bold';
+        if (selectedResult === 'P') btn.className = 'result-btn py-2 rounded-xl border border-accent/50 bg-accentSoft text-accent font-mono text-xs font-bold';
+      });
+    });
+
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedMood = btn.dataset.mood;
+        document.querySelectorAll('.mood-btn').forEach(b => {
+          b.className = 'mood-btn py-2 rounded-xl border border-borderCol bg-surfaceAlt text-textSecondary text-xs font-semibold';
+        });
+        if (selectedMood === 'Cracked') btn.className = 'mood-btn py-2 rounded-xl border border-accent bg-accentSoft text-accent text-xs font-semibold';
+        if (selectedMood === 'Chill') btn.className = 'mood-btn py-2 rounded-xl border border-success bg-success/10 text-success text-xs font-semibold';
+        if (selectedMood === 'Tilted') btn.className = 'mood-btn py-2 rounded-xl border border-danger bg-danger/10 text-danger text-xs font-semibold';
+      });
+    });
+
+    document.getElementById('quick-log-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const game = document.getElementById('log-game-input').value.trim();
+      const genre = document.getElementById('log-genre-input').value;
+      const duration = Number(document.getElementById('log-duration-input').value) || 30;
+      if (!game) return;
+
+      state.matches.unshift({
+        id: Date.now(), game, genre, duration,
+        result: selectedResult, mood: selectedMood, timeAgo: 'Just now', ts: Date.now()
+      });
+      state.weeklyBars[6].hrs = +(state.weeklyBars[6].hrs + duration / 60).toFixed(1);
+
+      logModal.classList.add('hidden');
+      document.getElementById('log-game-input').value = '';
+      addXP(25, 'Match Logged');
+      syncMyLeaderboardProfile();
+      render();
+    });
+
+    // SIGN-IN SCREEN
+    const field = 'w-full rounded-xl border border-borderCol bg-surfaceAlt px-3 py-3 text-base';
+    document.body.insertAdjacentHTML('beforeend', `<div id="auth" class="fixed inset-0 z-[70] flex items-center justify-center bg-page p-6">
+      <form id="auth-form" class="w-full max-w-xs space-y-3">
+        <h1 class="theme-heading text-3xl font-extrabold">GEXO</h1>
+        <div class="grid grid-cols-2 gap-2"><button type="button" data-auth="create">Create account</button><button type="button" data-auth="open">Open account</button></div>
+        <input id="auth-id" class="${field}" required pattern="[A-Za-z0-9_]{3,20}" placeholder="ID (letters and numbers)" autocomplete="username" autocapitalize="none">
+        <input id="auth-pw" class="${field}" type="password" required minlength="8" placeholder="Password (8 or more)">
+        <p id="auth-error" role="alert" class="text-xs text-danger"></p>
+        <button id="auth-go" class="w-full rounded-xl bg-accent py-3 font-bold text-accentText"></button>
+        <p class="text-xs text-textSecondary">${FIREBASE_CONFIG ? 'Keep your password safe. It cannot be reset.' : 'Test mode: accounts stay on this device only.'}</p>
+      </form></div>`);
+    const $ = id => document.getElementById(id);
+    let authMode = 'create';
+    function setMode(mode) {
+      authMode = mode;
+      document.querySelectorAll('[data-auth]').forEach(b => b.className = `rounded-xl border py-2 text-sm font-bold ${b.dataset.auth === mode ? 'border-accent bg-accentSoft text-accent' : 'border-borderCol text-textSecondary'}`);
+      $('auth-go').textContent = mode === 'create' ? 'Create account' : 'Open account';
+      $('auth-error').textContent = '';
+    }
+    document.querySelectorAll('[data-auth]').forEach(b => b.onclick = () => setMode(b.dataset.auth));
+    setMode('create');
+    $('auth-form').onsubmit = async e => {
+      e.preventDefault();
+      $('auth-go').disabled = true;
+      try {
+        await enter(authMode, $('auth-id').value.trim().toLowerCase(), $('auth-pw').value);
+        $('auth').remove();
+      } catch (err) {
+        const text = { 'auth/email-already-in-use': 'That ID is taken. Try another one.', 'auth/invalid-credential': 'Wrong ID or password.' };
+        $('auth-error').textContent = text[err.code] || err.message;
+        $('auth-go').disabled = false;
+      }
+    };
+    $('open-theme-btn').insertAdjacentHTML('beforebegin', '<button id="logout-btn" class="h-8 rounded-full border border-borderCol bg-surface px-2.5 text-[11px] font-semibold">Log out</button>');
+    $('logout-btn').onclick = async () => { if (firebaseReady) await signOut(auth); try { localStorage.removeItem('gexo-session'); } catch (e) {} location.reload(); };
+    (async () => {
+      try {
+        let id = localStorage.getItem('gexo-session');
+        if (FIREBASE_CONFIG) { await initFirebase(); await auth.authStateReady(); id = auth.currentUser?.email.split('@')[0]; }
+        if (id) { await enter('resume', id); $('auth').remove(); }
+      } catch (e) {}
+    })();
+
+    window.addEventListener('load', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
