@@ -226,130 +226,214 @@
       background-size: 24px 24px;
     }
 
+    /* ========== APP SHELL + RESPONSIVE NAV ========== */
     .app-shell {
-      max-width: 430px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background-color: var(--bg-page);
-      position: relative;
       display: flex;
       flex-direction: column;
-      transition: background-color 200ms ease, border-color 200ms ease;
+      min-height: 100vh;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      background-color: var(--bg-page);
+      position: relative;
+      transition: background-color 200ms ease;
     }
-    @media (min-width: 500px) {
-      .app-shell {
-        min-height: 92vh;
-        margin-top: 2.5vh;
-        margin-bottom: 2.5vh;
-        border-radius: 32px;
-        border: 1px solid var(--border-color);
-        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.14);
-        overflow: hidden;
-      }
+
+    .app-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
     }
 
     .app-header {
       background-color: var(--header-bg);
       border-bottom: 1px solid var(--border-color);
       transition: background-color 200ms ease, border-color 200ms ease;
+      padding-top: calc(0.75rem + env(safe-area-inset-top));
     }
 
+    /* ===== MOBILE: horizontal TOP nav (never bottom) ===== */
     .app-nav {
       background-color: var(--nav-bg);
-      border-top: 1px solid var(--border-color);
-      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 40;
       transition: background-color 200ms ease, border-color 200ms ease;
+      order: -1;
+      padding: 0.4rem 0.5rem;
+      padding-top: calc(0.4rem + env(safe-area-inset-top, 0px));
     }
-  
-    .app-shell { width: 100% !important; max-width: 1040px !important; margin: 0 auto !important; }
-    .app-header { padding-top: calc(.75rem + env(safe-area-inset-top)) !important; }
-    .app-nav { padding-bottom: calc(.5rem + env(safe-area-inset-bottom)) !important; }
-    #auth { overflow-y: auto; }
+
+    .app-nav .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .app-nav .nav-btn {
+      flex: 1 1 0;
+      min-width: 3.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.15rem;
+      padding: 0.35rem 0.2rem;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+      transition: color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .app-nav .nav-btn.text-accent,
+    .app-nav .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-fab-slot {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: center;
+      padding: 0 0.15rem;
+    }
+
+    .nav-fab-slot #open-log-btn {
+      width: 2.6rem;
+      height: 2.6rem;
+      margin: 0;
+      border-radius: 0.9rem;
+      border-width: 2px;
+    }
+
+    /* ===== DESKTOP / TABLET (≥ 768px): left vertical sidebar ===== */
     @media (min-width: 768px) {
-      #app-content { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-content: start; }
-      #app-content > * { margin: 0 !important; min-width: 0; }
-      #app-content > :first-child:not(section), #app-content > :only-child { grid-column: 1 / -1; }
+      .app-shell {
+        flex-direction: row;
+        max-width: 1280px;
+        margin: 0 auto;
+        min-height: 100vh;
+      }
+
+      .app-nav {
+        order: 0;
+        position: sticky;
+        top: 0;
+        left: 0;
+        width: 5.5rem;
+        min-width: 5.5rem;
+        height: 100vh;
+        border-bottom: none;
+        border-right: 1px solid var(--border-color);
+        padding: 1rem 0.5rem;
+        padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 50;
+      }
+
+      .app-nav .nav-inner {
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 0.35rem;
+        height: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+      }
+
+      .app-nav .nav-btn {
+        flex: 0 0 auto;
+        width: 100%;
+        min-width: 0;
+        padding: 0.6rem 0.25rem;
+        font-size: 10px;
+      }
+
+      .nav-fab-slot {
+        margin: 0.75rem 0;
+        order: 3;
+      }
+
+      .nav-fab-slot #open-log-btn {
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-top: 0;
+      }
+
+      .app-body {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      #app-content {
+        padding-left: max(1rem, calc((100% - 900px) / 2));
+        padding-right: max(1rem, calc((100% - 900px) / 2));
+      }
     }
-  
-  html, body { height: auto; overflow-y: auto; }
-    .app-shell { max-width: none !important; margin: 0 !important; min-height: 100vh !important; height: auto !important; overflow: visible !important; border: 0 !important; border-radius: 0 !important; }
-    #app-content { flex: 1 0 auto !important; overflow: visible !important; padding-left: max(1rem, calc((100% - 1000px) / 2)) !important; padding-right: max(1rem, calc((100% - 1000px) / 2)) !important; }
-    .app-nav { position: sticky !important; bottom: 0 !important; }
+
+    @media (min-width: 1024px) {
+      .app-nav {
+        width: 6.75rem;
+        min-width: 6.75rem;
+      }
+      .app-nav .nav-btn {
+        font-size: 11px;
+      }
+    }
+
+    #app-content {
+      flex: 1 0 auto;
+      overflow: visible;
+      padding-left: 1rem;
+      padding-right: 1rem;
+      padding-bottom: 1.5rem;
+    }
+
+    html, body {
+      height: auto;
+      overflow-y: auto;
+    }
+
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 99px; }
-    @supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; } }
+    @supports not selector(::-webkit-scrollbar) {
+      html { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+    }
   </style>
 </head>
 <body class="antialiased">
 
-  <!-- Main Mobile-First App Shell -->
   <div class="app-shell">
 
-    <!-- Top Header -->
-    <header class="app-header sticky top-0 z-30 backdrop-blur-md px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-accentSoft border border-accent/25 flex items-center justify-center text-accent">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
-            <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <span class="theme-heading text-xs font-extrabold tracking-[0.16em] text-textPrimary leading-none">GEXO</span>
-            <span id="online-dot" class="w-1.5 h-1.5 rounded-full bg-success" title="Online Sync"></span>
-          </div>
-          <div id="header-user-badge" class="text-[10px] font-mono text-textSecondary mt-1">LVL 14 • TACTICAL SWEATY</div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <!-- Theme Switcher Button -->
-        <button id="open-theme-btn" aria-label="Change Theme" title="Change Theme" class="h-8 px-2.5 rounded-full bg-surface border border-borderCol text-textPrimary hover:text-accent hover:border-accent/50 flex items-center gap-1.5 transition-colors">
-          <svg class="w-3.5 h-3.5 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
-            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
-            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
-            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
-            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
-          </svg>
-          <span class="font-mono text-[10px] font-bold tracking-wide uppercase">Theme</span>
-        </button>
-
-        <!-- Streak Pill -->
-        <div class="flex items-center gap-1.5 bg-surface border border-borderCol px-2.5 py-1 rounded-full">
-          <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
-          <span id="streak-text" class="font-mono text-[11px] font-semibold text-textPrimary">6d</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- Scrollable Content Area -->
-    <main id="app-content" class="flex-1 overflow-y-auto px-4 pt-4 pb-28 space-y-4">
-      <!-- Views rendered dynamically -->
-    </main>
-
-    <!-- Bottom Navigation Bar (5 Tabs + Centered FAB) -->
-    <nav class="app-nav sticky bottom-0 z-30 backdrop-blur-lg px-2 py-2">
-      <div class="flex items-center justify-between relative">
-        <button data-tab="command" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-accent transition-colors">
+    <!-- LEFT / TOP NAV (responsive) -->
+    <nav class="app-nav">
+      <div class="nav-inner">
+        <button data-tab="command" class="nav-btn text-accent">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
             <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
             <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
             <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
           </svg>
-          <span class="text-[9px] font-medium tracking-wide">Command</span>
+          <span>Command</span>
         </button>
 
-        <button data-tab="analytics" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-textMuted hover:text-textPrimary transition-colors">
+        <button data-tab="analytics" class="nav-btn text-textMuted hover:text-textPrimary">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 20V10M12 20V4M6 20v-6" stroke-linecap="round"></path>
           </svg>
-          <span class="text-[9px] font-medium tracking-wide">Analytics</span>
+          <span>Analytics</span>
         </button>
 
-        <button data-tab="squads" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-textMuted hover:text-textPrimary transition-colors">
+        <button data-tab="squads" class="nav-btn text-textMuted hover:text-textPrimary">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
             <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
@@ -358,12 +442,13 @@
             <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
             <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
           </svg>
-          <span class="text-[9px] font-medium tracking-wide">Squads</span>
+          <span>Squads</span>
         </button>
 
-        <!-- Center FAB Slot -->
-        <div class="px-1.5 flex justify-center">
-          <button id="open-log-btn" aria-label="Quick Log Match" class="w-11 h-11 -mt-5 rounded-2xl bg-accent text-accentText flex items-center justify-center accent-glow active:scale-95 transition-transform border-2 border-page">
+        <!-- Center FAB -->
+        <div class="nav-fab-slot">
+          <button id="open-log-btn" aria-label="Quick Log Match"
+            class="bg-accent text-accentText flex items-center justify-center accent-glow active:scale-95 transition-transform border-2 border-page">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -371,28 +456,75 @@
           </button>
         </div>
 
-        <button data-tab="quests" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-textMuted hover:text-textPrimary transition-colors">
+        <button data-tab="quests" class="nav-btn text-textMuted hover:text-textPrimary">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M9 11l3 3L22 4" stroke-linecap="round" stroke-linejoin="round"></path>
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-linecap="round"></path>
           </svg>
-          <span class="text-[9px] font-medium tracking-wide">Quests</span>
+          <span>Quests</span>
         </button>
 
-        <button data-tab="dna" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-textMuted hover:text-textPrimary transition-colors">
+        <button data-tab="dna" class="nav-btn text-textMuted hover:text-textPrimary">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="8" r="4"></circle>
             <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke-linecap="round"></path>
           </svg>
-          <span class="text-[9px] font-medium tracking-wide">DNA</span>
+          <span>DNA</span>
         </button>
 
-        <button data-tab="account" class="nav-btn flex-1 flex flex-col items-center gap-1 py-1 text-textMuted transition-colors">
+        <button data-tab="account" class="nav-btn text-textMuted">
           <span class="text-base leading-4">👤</span>
-          <span class="text-[9px] font-medium tracking-wide">My ID</span>
+          <span>My ID</span>
         </button>
       </div>
     </nav>
+
+    <!-- MAIN CONTENT COLUMN -->
+    <div class="app-body">
+      <!-- Top Header -->
+      <header class="app-header sticky top-0 z-30 backdrop-blur-md px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-accentSoft border border-accent/25 flex items-center justify-center text-accent">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+              <circle cx="12" cy="12" r="2.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="theme-heading text-xs font-extrabold tracking-[0.16em] text-textPrimary leading-none">GEXO</span>
+              <span id="online-dot" class="w-1.5 h-1.5 rounded-full bg-success" title="Online Sync"></span>
+            </div>
+            <div id="header-user-badge" class="text-[10px] font-mono text-textSecondary mt-1">LVL 14 • TACTICAL SWEATY</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Theme Switcher Button -->
+          <button id="open-theme-btn" aria-label="Change Theme" title="Change Theme" class="h-8 px-2.5 rounded-full bg-surface border border-borderCol text-textPrimary hover:text-accent hover:border-accent/50 flex items-center gap-1.5 transition-colors">
+            <svg class="w-3.5 h-3.5 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
+              <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
+              <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
+              <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
+              <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+            </svg>
+            <span class="font-mono text-[10px] font-bold tracking-wide uppercase">Theme</span>
+          </button>
+
+          <!-- Streak Pill -->
+          <div class="flex items-center gap-1.5 bg-surface border border-borderCol px-2.5 py-1 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+            <span id="streak-text" class="font-mono text-[11px] font-semibold text-textPrimary">6d</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Content Area -->
+      <main id="app-content" class="flex-1 overflow-y-auto px-4 pt-4 pb-8 space-y-4">
+        <!-- Views rendered dynamically -->
+      </main>
+    </div>
 
     <!-- Theme Picker Bottom Sheet -->
     <div id="theme-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm">
